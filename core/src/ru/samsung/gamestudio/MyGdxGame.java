@@ -11,6 +11,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.Box2D;
 import com.badlogic.gdx.physics.box2d.World;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -19,6 +20,7 @@ import ru.samsung.gamestudio.screens.GameScreen;
 
 public class MyGdxGame extends Game {
 
+	public Vector3 touch;
 	public SpriteBatch batch;
 	public OrthographicCamera camera;
 	public GameScreen gameScreen;
@@ -47,16 +49,10 @@ public class MyGdxGame extends Game {
 
 	}
 
-	@Override
-	public void render () {
-		ScreenUtils.clear(1, 1, 0, 1);
-		batch.begin();
-
-		batch.end();
-	}
 	
 	@Override
 	public void dispose () {
+
 		batch.dispose();
 	}
 }
