@@ -14,12 +14,13 @@ import ru.samsung.gamestudio.MyGdxGame;
 
 public class ShipObject extends GameObject {
     private long lastShotTime;
-
+    private int livesLeft;
 
 
 
     public ShipObject(int x, int y, int width, int height, String texturePath, World world) {
-        super(texturePath, x, y, width, height, world);
+        super(texturePath, x, y, width, height, GameSettings.SHIP_BIT, world);
+        livesLeft = 3;
         body.setLinearDamping(10);
     }
     public void move(Vector3 vector3) {
@@ -30,6 +31,15 @@ public class ShipObject extends GameObject {
                 ),
                 true
         );
+    }
+
+    @Override
+    public void hit(){
+        livesLeft -= 1;
+    }
+
+    public boolean isAlive() {
+        return livesLeft > 0;
     }
 
     private void putInFrame() {

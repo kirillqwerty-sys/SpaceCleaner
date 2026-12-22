@@ -11,6 +11,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import java.util.ArrayList;
 
 import jdk.internal.icu.text.UnicodeSet;
+import ru.samsung.gamestudio.ContactManager;
 import ru.samsung.gamestudio.GameSession;
 import ru.samsung.gamestudio.GameSettings;
 import ru.samsung.gamestudio.MyGdxGame;
@@ -28,11 +29,14 @@ public class GameScreen extends ScreenAdapter {
 
     ArrayList<TrashObject> trashArray;
     ArrayList<BulletObject> bulletArray;
+    ContactManager contactManager;
 
     public GameScreen(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
         gameSession = new GameSession();
         bulletArray = new ArrayList<>();
+
+        contactManager = new ContactManager(myGdxGame.world);
         trashArray = new ArrayList<>();
         shipObject = new ShipObject(
                 GameSettings.SCREEN_WIDTH / 2, 150,
@@ -81,6 +85,9 @@ public class GameScreen extends ScreenAdapter {
 
         updateTrash();
         updateBullets();
+        if (!shipObject.isAlive()) {
+            System.out.println("Game over!");
+        }
         draw();
     }
 
@@ -99,7 +106,7 @@ public class GameScreen extends ScreenAdapter {
 
     private void updateTrash() {
         for (int i = 0; i < trashArray.size(); i++) {
-            if (!trashArray.get(i).isInFrame()) {
+            if (!trashArray.get(i).isInFrame() || !trashArray.get(i).isAlive()) {
                 myGdxGame.world.destroyBody(trashArray.get(i).body);
                 trashArray.remove(i--);
             }
