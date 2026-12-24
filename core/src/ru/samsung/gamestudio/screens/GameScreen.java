@@ -1,7 +1,5 @@
 package ru.samsung.gamestudio.screens;
 
-import static com.badlogic.gdx.scenes.scene2d.utils.TiledDrawable.draw;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
@@ -10,22 +8,30 @@ import com.badlogic.gdx.utils.ScreenUtils;
 
 import java.util.ArrayList;
 
-import jdk.internal.icu.text.UnicodeSet;
 import ru.samsung.gamestudio.ContactManager;
 import ru.samsung.gamestudio.GameSession;
 import ru.samsung.gamestudio.GameSettings;
+import ru.samsung.gamestudio.components.ButtonView;
+import ru.samsung.gamestudio.components.ImageView;
+import ru.samsung.gamestudio.components.LiveView;
+import ru.samsung.gamestudio.components.MovingBackgroundView;
 import ru.samsung.gamestudio.MyGdxGame;
 import ru.samsung.gamestudio.GameResources;
 import ru.samsung.gamestudio.objects.BulletObject;
 import ru.samsung.gamestudio.objects.ShipObject;
 import ru.samsung.gamestudio.objects.TrashObject;
+import ru.samsung.gamestudio.components.TextView;
 
 public class GameScreen extends ScreenAdapter {
 
     MyGdxGame myGdxGame;
     ShipObject shipObject;
     GameSession gameSession;
-
+    MovingBackgroundView  backgroundView;
+    ImageView topBlackoutView;
+    LiveView liveView;
+    TextView scoreTextView;
+    ButtonView pauseButton;
 
     ArrayList<TrashObject> trashArray;
     ArrayList<BulletObject> bulletArray;
@@ -36,7 +42,13 @@ public class GameScreen extends ScreenAdapter {
         gameSession = new GameSession();
         bulletArray = new ArrayList<>();
 
+
         contactManager = new ContactManager(myGdxGame.world);
+        backgroundView = new MovingBackgroundView(GameResources.BACKGROUND_IMG_PATH);
+        topBlackoutView = new ImageView(0, 1180,GameResources.BLACKOUT_TOP_IMG_PATH);
+        scoreTextView = new TextView(myGdxGame.commonWhiteFont, 50, 1215);
+        liveView = new LiveView(305,1215);
+        pauseButton = new ButtonView(605, 1200, 46, 54, GameResources.PAUSE_IMG_PATH);
         trashArray = new ArrayList<>();
         shipObject = new ShipObject(
                 GameSettings.SCREEN_WIDTH / 2, 150,
@@ -62,6 +74,9 @@ public class GameScreen extends ScreenAdapter {
     public void render(float delta) {
         myGdxGame.stepWorld();
         handleInput();
+        backgroundView.move();
+        liveView.setLeftLives(shipObject.getLiveLeft());
+        scoreTextView.setText("Score: " + 100);
 
 
         if (gameSession.shouldSpawnTrash()) {
@@ -83,6 +98,7 @@ public class GameScreen extends ScreenAdapter {
             bulletArray.add(laserBullet);
         }
 
+
         updateTrash();
         updateBullets();
         if (!shipObject.isAlive()) {
@@ -98,9 +114,14 @@ public class GameScreen extends ScreenAdapter {
         ScreenUtils.clear(Color.CLEAR);
 
         myGdxGame.batch.begin();
+        backgroundView.draw(myGdxGame.batch);
         for (TrashObject trash : trashArray) trash.draw(myGdxGame.batch);
         shipObject.draw(myGdxGame.batch);
         for (BulletObject bullet : bulletArray) bullet.draw(myGdxGame.batch);
+        topBlackoutView.draw(myGdxGame.batch);
+        scoreTextView.draw(myGdxGame.batch);
+        liveView.draw(myGdxGame.batch);
+        pauseButton.draw(myGdxGame.batch);
         myGdxGame.batch.end();
     }
 
@@ -121,7 +142,11 @@ public class GameScreen extends ScreenAdapter {
                 bulletArray.remove(i--);
             }
         }
+
     }
+
+
+
 }
 
 
