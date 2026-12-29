@@ -20,6 +20,7 @@ import com.badlogic.gdx.physics.box2d.World;
 import com.badlogic.gdx.utils.ScreenUtils;
 
 import ru.samsung.gamestudio.screens.GameScreen;
+import ru.samsung.gamestudio.screens.MenuScreen;
 
 public class MyGdxGame extends Game {
 
@@ -27,6 +28,7 @@ public class MyGdxGame extends Game {
 	public SpriteBatch batch;
 	public OrthographicCamera camera;
 	public GameScreen gameScreen;
+	public MenuScreen menuScreen;
 	public World world;
 	float accumulator = 0;
 	public BitmapFont largeWhiteFont;
@@ -57,7 +59,9 @@ public class MyGdxGame extends Game {
 		camera = new OrthographicCamera();
 		camera.setToOrtho(false, GameSettings.SCREEN_WIDTH, GameSettings.SCREEN_HEIGHT);
 		gameScreen = new GameScreen(this);
-		setScreen(gameScreen);
+		menuScreen = new MenuScreen(this);
+
+		setScreen(menuScreen);
 
 	}
 
