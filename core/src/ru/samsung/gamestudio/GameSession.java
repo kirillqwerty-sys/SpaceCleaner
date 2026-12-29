@@ -2,16 +2,30 @@ package ru.samsung.gamestudio;
 
 import com.badlogic.gdx.utils.TimeUtils;
 
+
 public class GameSession {
+
+    public GameState state;
     private long sessionStartTime;
     private long nextTrashSpawnTime;
+    long pauseStartTime;
 
 
     public void startGame(){
-
+        state=GameState.PLAYING;
         sessionStartTime = TimeUtils.millis();
         nextTrashSpawnTime = sessionStartTime + (long) (GameSettings.STARTING_TRASH_APPEARANCE_COOL_DOWN
                 * getTrashPeriodCoolDown());
+    }
+
+    public void pauseGame(){
+        state = GameState.PAUSED;
+        pauseStartTime = TimeUtils.millis();
+    }
+
+    public void resumeGame() {
+        state = GameState.PLAYING;
+        sessionStartTime += TimeUtils.millis() - pauseStartTime;
     }
 
     public boolean shouldSpawnTrash() {

@@ -29,7 +29,9 @@ public class MyGdxGame extends Game {
 	public GameScreen gameScreen;
 	public World world;
 	float accumulator = 0;
+	public BitmapFont largeWhiteFont;
 	public BitmapFont commonWhiteFont;
+	public BitmapFont commonBlackFont;
 
 
 
@@ -46,7 +48,10 @@ public class MyGdxGame extends Game {
 	@Override
 	public void create () {
 		Box2D.init();
+		largeWhiteFont = FontBuilder.generate(48, Color.WHITE, GameResources.FONT_PATH);
 		commonWhiteFont = FontBuilder.generate(24, Color.WHITE, GameResources.FONT_PATH);
+		commonBlackFont = FontBuilder.generate(24, Color.BLACK, GameResources.FONT_PATH);
+
 		world = new World(new Vector2(0, 0), true);
 		batch = new SpriteBatch();
 		camera = new OrthographicCamera();
